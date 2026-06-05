@@ -1,0 +1,18 @@
+services:
+  scheduling-service:
+    build:
+      context: .
+      dockerfile: scheduling-service/Dockerfile
+    ports:
+      - "50051:50051"
+
+  customer-portal:
+    build:
+      context: .
+      dockerfile: customer-portal/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - SCHEDULING_SERVICE_HOST=scheduling-service
+    depends_on:
+      - scheduling-service

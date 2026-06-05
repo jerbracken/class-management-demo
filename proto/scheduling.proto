@@ -1,0 +1,48 @@
+syntax = "proto3";
+package scheduling;
+option go_package = "./pb";
+
+service SchedulingService {
+  rpc CreateClass(CreateClassRequest) returns (Class);
+  rpc GetClass(GetClassRequest) returns (Class);
+  rpc ListClasses(ListClassesRequest) returns (ListClassesResponse);
+  rpc EnrollCustomer(EnrollRequest) returns (EnrollResponse);
+  rpc UnenrollCustomer(UnenrollRequest) returns (UnenrollResponse);
+  rpc GetCustomerSchedule(GetCustomerScheduleRequest) returns (ListClassesResponse);
+}
+
+message Class {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string instructor = 4;
+  string start_time = 5;
+  string end_time = 6;
+  int32 capacity = 7;
+  int32 enrolled_count = 8;
+}
+
+message CreateClassRequest {
+  string name = 1;
+  string description = 2;
+  string instructor = 3;
+  string start_time = 4;
+  string end_time = 5;
+  int32 capacity = 6;
+}
+
+message GetClassRequest { string class_id = 1; }
+message ListClassesRequest {}
+message ListClassesResponse { repeated Class classes = 1; }
+
+message EnrollRequest {
+  string class_id = 1;
+  string customer_id = 2;
+  string customer_name = 3;
+}
+message EnrollResponse { bool success = 1; string message = 2; }
+
+message UnenrollRequest { string class_id = 1; string customer_id = 2; }
+message UnenrollResponse { bool success = 1; string message = 2; }
+
+message GetCustomerScheduleRequest { string customer_id = 1; }
